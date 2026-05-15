@@ -1,10 +1,3 @@
-//
-//  ContentView.swift
-//  PhotoMaster
-//
-//  Created by 坂下蓮 on 2026/05/14.
-//
-
 import SwiftUI
 import PhotosUI
 
@@ -73,19 +66,17 @@ struct ContentView: View {
                                 }
                             }
                         Text(text)
-                            .font(.custom("yosugaraver1_2", size: 40))
+                            .font(.custom("yosugara ver12", size: 40))
                             .foregroundStyle(.black)
                             .frame(height: 40)
                     }
-                    PhotosPicker(selection: $selectedItem, matching: .images, photoLibrary: .shared()) {
-                        Color.clear
-                            .contentShape(.rect)
-                    }
-                
-                
-                    }
+                }
+                PhotosPicker(selection: $selectedItem, matching: .images, photoLibrary: .shared()) {
+                    Color.clear
+                        .contentShape(.rect)
+                }
             }
-    }
+        }
     
     private func loadImage(){
         guard let item = selectedItem else { return }
@@ -110,11 +101,10 @@ struct ContentView: View {
             UIImageWriteToSavedPhotosAlbum(uiImage, nil, nil, nil)
             showAlert = true
             selectedImage = nil
-            selectedImage = nil
+            selectedItem = nil
             text = ""
         }
     }
-    
 }
 
 #Preview {
